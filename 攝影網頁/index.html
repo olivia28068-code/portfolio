@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>攝影師作品集 | 簡潔風格</title>
+    <!-- 引入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 自定義樣式覆蓋和動畫 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Gallery Image Hover Effect */
+        .gallery-item-image {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .gallery-item:hover .gallery-item-image {
+            transform: scale(1.05);
+        }
+        /* 視覺留白和乾淨的背景 */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7; /* 淺灰色背景增加質感 */
+            color: #1f2937; /* 深灰藍文字 */
+        }
+        .nav-link:hover {
+            color: #0d9488; /* 採用專業的深青色作為強調色 (teal-600) */
+        }
+        .accent-color {
+            color: #0f766e; /* teal-700 */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導航欄 (Navbar) -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg/50 backdrop-blur-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo（文字） -->
+            <a href="#home" class="text-2xl font-extrabold tracking-widest accent-color">
+                YOUR LENS
+            </a>
+            
+            <!-- 導航連結 -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link font-medium transition duration-200 hover:text-teal-600">Home</a>
+                <a href="#gallery" class="nav-link font-medium transition duration-200 hover:text-teal-600">Gallery</a>
+                <a href="#contact" class="nav-link font-medium transition duration-200 hover:text-teal-600">Contact</a>
+            </nav>
+
+            <!-- 手機版選單按鈕 (Menu Button for Mobile) -->
+            <button id="menu-button" class="md:hidden p-2 text-gray-700 rounded-lg hover:bg-gray-100 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 py-2">
+            <a href="#home" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 font-medium" onclick="closeMenu()">Home</a>
+            <a href="#gallery" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 font-medium" onclick="closeMenu()">Gallery</a>
+            <a href="#contact" class="block px-4 py-2 text-gray-700 hover:bg-gray-50 font-medium" onclick="closeMenu()">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 區塊 1: Hero 區 (Home) -->
+        <section id="home" class="relative overflow-hidden pt-16 md:pt-24 min-h-screen flex items-center justify-center">
+            <!-- 背景圖 -->
+            <div class="absolute inset-0">
+                <!-- Placeholder Image (替換成您的代表作品) -->
+                <img src="照片/婚禮/IMG_9300.JPG" 
+                     alt="代表作品圖片"
+                     class="w-full h-full object-cover opacity-70 transition duration-500 ease-in-out hover:opacity-80"
+                     onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/4b5563/ffffff?text=代表作品+待替換';"
+                >
+                <!-- 淺色疊加層，確保文字清晰 -->
+                <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+            </div>
+
+            <!-- 文字內容 -->
+            <div class="relative z-10 text-center p-8 max-w-4xl animate-fadeIn">
+                <!-- 主標題 -->
+                <h1 class="text-4xl sm:text-6xl lg:text-8xl font-black text-white leading-tight mb-4 tracking-tight shadow-md">
+                    捕捉瞬息之美
+                </h1>
+                <!-- 一句簡短介紹 -->
+                <p class="text-lg sm:text-xl lg:text-2xl text-gray-100 font-light mt-6 mx-auto max-w-2xl backdrop-blur-sm bg-black/20 p-2 rounded-lg">
+                    我是一名正在學習的攝影師。
+                </p>
+                <a href="#gallery" class="inline-block mt-10 px-8 py-3 text-lg font-semibold text-white bg-teal-600 rounded-full shadow-xl hover:bg-teal-700 transition duration-300 transform hover:scale-105">
+                    查看作品集
+                </a>
+            </div>
+        </section>
+
+        <!-- 區塊 2: Gallery 作品集 (Gallery) -->
+        <section id="gallery" class="py-16 sm:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-16 accent-color">精選作品集</h2>
+                
+                <!-- Gallery 使用 CSS Grid 排版 (只保留 2 個項目) -->
+                <!-- 排版改為在大螢幕上保持 2 欄，讓兩個作品並排置中 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto gap-6 sm:gap-8">
+                    
+                    <!-- 作品項目 1: 婚紗紀念 (對應 IMG_9333.JPG) -->
+                    <div class="gallery-item rounded-lg overflow-hidden shadow-lg transform hover:shadow-2xl transition duration-300">
+                        <div class="relative aspect-square">
+                            <!-- 請將 src 替換為您的 IMG_9333.JPG 圖片連結或 Base64 數據 -->
+                            <img src="照片/婚禮/IMG_9333.JPG" 
+                                 alt="新人合影" 
+                                 class="gallery-item-image w-full h-full object-cover"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/cccccc/000000?text=作品+1+待替換';"
+                            >
+                            <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition duration-300">
+                                <span class="text-white text-lg font-bold">婚紗紀念</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 作品項目 2: 窗邊花卉 (對應 IMG_9304.JPG) -->
+                    <div class="gallery-item rounded-lg overflow-hidden shadow-lg transform hover:shadow-2xl transition duration-300">
+                        <div class="relative aspect-square">
+                            <!-- 請將 src 替換為您的 IMG_9304.JPG 圖片連結或 Base64 數據 -->
+                            <img src="照片/婚禮/IMG_9304.JPG" 
+                                 alt="光影下的花束" 
+                                 class="gallery-item-image w-full h-full object-cover"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/cccccc/000000?text=作品+2+待替換';"
+                            >
+                             <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition duration-300">
+                                <span class="text-white text-lg font-bold">窗邊花卉</span>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- 作品項目 3: 婚紗照 (對應 IMG_9304.JPG) -->
+                    <div class="gallery-item rounded-lg overflow-hidden shadow-lg transform hover:shadow-2xl transition duration-300">
+                        <div class="relative aspect-square">
+                            <!-- 請將 src 替換為您的 IMG_9560.JPG 圖片連結或 Base64 數據 -->
+                            <img src="照片/婚禮/IMG_9560.JPG" 
+                                 alt="花語婚紗集" 
+                                 class="gallery-item-image w-full h-full object-cover"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/cccccc/000000?text=作品+2+待替換';"
+                            >
+                             <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition duration-300">
+                                <span class="text-white text-lg font-bold">婚紗照</span>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- 作品項目 4: 風景照(對應 IMG_9304.JPG) -->
+                    <div class="gallery-item rounded-lg overflow-hidden shadow-lg transform hover:shadow-2xl transition duration-300">
+                        <div class="relative aspect-square">
+                            <!-- 請將 src 替換為您的 IMG_9560.JPG 圖片連結或 Base64 數據 -->
+                            <img src="照片/婚禮/IMG_93042.JPG" 
+                                 alt="天空" 
+                                 class="gallery-item-image w-full h-full object-cover"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/600x600/cccccc/000000?text=作品+2+待替換';"
+                            >
+                             <div class="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition duration-300">
+                                <span class="text-white text-lg font-bold">風景照</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊 3: 聯繫我們 (Contact) - 已簡化為純資訊展示 -->
+        <section id="contact" class="py-16 sm:py-24 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
+                <h2 class="text-4xl font-bold text-center mb-12 accent-color">聯繫合作</h2>
+                <p class="text-center text-gray-600 mb-10 text-lg">
+                    如果您對我的作品風格感興趣，或有任何攝影合作需求，請透過以下方式聯繫我，期待您的來信。
+                </p>
+
+                <div class="bg-white p-6 sm:p-10 rounded-xl shadow-2xl text-center space-y-6">
+                    <!-- 電子郵件區塊 -->
+                    <div class="flex flex-col items-center">
+                        <p class="text-xl font-semibold text-gray-800 mb-2">電子郵件 (Email)</p>
+                        <!-- 替換成您的電子郵件地址 -->
+                        <a href="mailto:Olivia28068@gmail.com" class="text-3xl font-extrabold text-teal-600 hover:text-teal-700 transition duration-200 break-all">
+                            Olivia28068@gmail.com
+                        </a>
+                    </div>
+                    
+                    <!-- 社群媒體區塊 -->
+                    <div class="pt-4 border-t border-gray-100">
+                        <p class="text-lg font-semibold text-gray-800 mb-4">社群媒體 (Social)</p>
+                        <div class="flex justify-center space-x-6">
+                            <!-- Instagram Icon -->
+                            <a href="#" target="_blank" class="text-gray-500 hover:text-teal-600 transition duration-200" aria-label="Instagram 連結">
+                                <svg xmlns="https://www.instagram.com/won.u_u/" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.07 1.645.07 4.849 0 3.204-.012 3.584-.07 4.85-.148 3.225-1.691 4.772-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.585-.012-4.849-.07c-3.254-.148-4.771-1.692-4.919-4.919-.058-1.265-.07-1.645-.07-4.849 0-3.204.012-3.584.07-4.849.149-3.227 1.692-4.772 4.919-4.919 1.266-.057 1.645-.07 4.849-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.058 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.073 4.948.073 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.78-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.163c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.44-.645 1.44-1.44s-.645-1.44-1.44-1.44z"/></svg>
+                            </a>
+                            
+                            <!-- Facebook Icon -->
+                            <a href="#" target="_blank" class="text-gray-500 hover:text-teal-600 transition duration-200" aria-label="Facebook 連結">
+                                <svg xmlns="https://www.facebook.com/profile.php?id=100012800799622" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm3 8h-1.353c-.714 0-.77.294-.77.766v1.178h2.128l-.343 2.181h-1.785v6.232h-2.184v-6.232h-1.439v-2.181h1.439v-1.284c0-1.077.319-2.318 2.022-2.318h1.865v2.228z"/></svg>
+                            </a>
+
+                            <!-- Twitter/X Icon -->
+                            <a href="#" target="_blank" class="text-gray-500 hover:text-teal-600 transition duration-200" aria-label="Twitter/X 連結">
+                                <svg xmlns="https://x.com/jiyanzou" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.799-1.574 2.164-2.722-.951.564-2.005.974-3.127 1.195-.897-.959-2.179-1.55-3.591-1.55-2.712 0-4.92 2.208-4.92 4.92 0 .385.045.758.149 1.114-4.095-.205-7.739-2.162-10.175-5.132-.423.725-.662 1.57-.662 2.478 0 1.71.87 3.213 2.188 4.098-.807-.026-1.566-.247-2.227-.616v.061c0 2.385 1.693 4.374 3.946 4.827-.41.111-.849.17-1.296.17-.318 0-.626-.031-.925-.088.636 1.954 2.46 3.373 4.6 3.414-1.68 1.319-3.809 2.105-6.102 2.105-.39 0-.779-.023-1.16-.067 2.179 1.397 4.768 2.213 7.558 2.213 9.052 0 13.992-7.514 13.992-13.992 0-.212-.005-.423-.015-.633.961-.695 1.795-1.562 2.457-2.549z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁腳 (Footer) -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm">&copy; 2025 Your Lens 攝影作品集. 版權所有.</p>
+            <p class="text-xs mt-2 text-gray-400">風格：簡潔、乾淨、AI配色</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // 處理手機選單開關
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 關閉手機選單 (用於點擊連結後)
+        function closeMenu() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // 初始化動畫：頁面載入後為 Hero 區塊添加動畫類
+        document.addEventListener('DOMContentLoaded', () => {
+            const heroSection = document.getElementById('home');
+            heroSection.querySelector('.animate-fadeIn'); // 確保動畫在 Hero 內容上觸發
+        });
+        
+    </script>
+</body>
+</html>
